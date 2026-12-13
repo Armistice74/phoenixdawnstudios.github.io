@@ -23,6 +23,88 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Phoenix Dawn Studios logo, a phoenix rising over the morning sun, with the tagline: Joyful little apps for brighter mornings.">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- The gallery's styles (Pidgilante only; kept in the page, like Conspiracy Tracker's badge styles). -->
+  <style>
+    .pg-gallery { margin-top: clamp(24px, 4vw, 40px); }
+    .pg-track {
+      position: relative;
+      display: flex;
+      gap: clamp(12px, 2vw, 20px);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      padding: 4px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .pg-track:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius); }
+    .pg-slide { flex: 0 0 88%; margin: 0; scroll-snap-align: start; }
+    /* On a phone the strip runs edge to edge, so each picture gets the whole width. */
+    @media (max-width: 600px) {
+      .pg-track { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); gap: 10px; }
+      .pg-slide { flex-basis: 92%; }
+      .pg-slide img { border-radius: var(--radius-sm); }
+    }
+    .pg-zoom { display: block; border-radius: var(--radius); cursor: zoom-in; }
+    .pg-zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .pg-lightbox { max-width: 96vw; max-height: 94vh; padding: 0; border: 0; background: transparent; overflow: visible; }
+    .pg-lightbox::backdrop { background: rgba(10, 8, 16, 0.88); }
+    .pg-lightbox img { display: block; max-width: 96vw; max-height: 94vh; width: auto; height: auto; border-radius: var(--radius-sm); cursor: zoom-out; }
+    .pg-close { position: absolute; top: 10px; right: 10px; background: rgba(20, 17, 28, 0.7); color: #FFF6EC; }
+    @media (min-width: 880px) { .pg-slide { flex-basis: 82%; } }
+    .pg-slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1688 / 780;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-raised);
+      box-shadow: var(--shadow);
+    }
+    .pg-slide figcaption { margin-top: 14px; padding: 0 4px; color: var(--text-muted); line-height: 1.5; }
+    .pg-slide figcaption strong { display: block; margin-bottom: 2px; color: var(--heading); font-family: var(--font-display); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); }
+    .pg-controls { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+    .pg-controls[hidden] { display: none; }
+    .pg-arrow {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      background: var(--surface-strong);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    .pg-arrow svg { width: 22px; height: 22px; }
+    .pg-arrow:hover:not(:disabled) { border-color: var(--gold); background: var(--chip-bg); }
+    .pg-arrow:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .pg-arrow:disabled { opacity: 0.35; cursor: default; }
+    .pg-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pg-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: width 0.2s, background 0.2s;
+    }
+    .pg-dot[aria-current="true"] { width: 26px; background: var(--tangerine); }
+    .pg-dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .pg-count { margin: 0 0 0 auto; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    @media (max-width: 520px) { .pg-dots { display: none; } }
+    .pg-points { display: grid; grid-template-columns: 1fr; gap: 16px; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; list-style: none; }
+    @media (min-width: 600px) { .pg-points { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .pg-points { grid-template-columns: repeat(4, 1fr); } }
+    .pg-points h3 { margin: 16px 0 8px; font-size: 1.15rem; }
+    .pg-points p { margin: 0; color: var(--text-muted); }
+    @media (prefers-reduced-motion: reduce) { .pg-dot, .pg-arrow { transition: none; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -106,22 +188,92 @@
           <p class="lede">Tap to fly. The arc shows where the next one lands. The rest is up to you.</p>
         </div>
 
-        <!-- Real frames rendered from the game's code (Dec 13, 2026, commit ab60998), 844 x 390, under 50 KB each. -->
-        <ul class="features">
-          <li class="card feature">
-            <img src="img/shot-arc.jpg" width="844" height="390" alt="Gameplay: the pigeon, in a ninja headband and suit, flies over a bright shopping street lined with shop signs while ninjas throw stars at him, one hanging from a rope. His dotted aiming arc curves down to the pavement." style="display: block; border-radius: 12px">
+        <!-- THE GALLERY (Dec 13, 2026; the owner: "the pictures are small and hard to see ... maybe you scroll through the
+             pictures?"). Real frames rendered from the game's code (commit ab60998) at twice the phone's size, 1688 x 780,
+             61-108 KB each. It's a plain horizontal scroller that snaps to each picture, so it swipes on a phone and
+             scrolls on a trackpad with no script at all; the small script at the end of this page adds the arrows, the
+             dots, the counter, and the arrow keys (the controls stay hidden without it). -->
+        <div class="pg-gallery" data-gallery role="region" aria-roledescription="carousel" aria-label="Pidgilante screenshots">
+          <div class="pg-track" tabindex="0" aria-label="Screenshots: swipe, or use the arrow keys">
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="1 of 10">
+              <a class="pg-zoom" href="img/g01-suburbs.jpg" aria-label="Open this picture full size"><img src="img/g01-suburbs.jpg" width="1688" height="780" decoding="async" alt="Gameplay: the pigeon flies over a sunny suburban street at dawn while neighbors below throw bottles up at him, past houses and power lines."></a>
+              <figcaption><strong>It starts in the suburbs</strong> <span>Neighbors with bottles, power lines overhead, and one very motivated pigeon.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="2 of 10">
+              <a class="pg-zoom" href="img/g02-combo.jpg" aria-label="Open this picture full size"><img src="img/g02-combo.jpg" width="1688" height="780" decoding="async" alt="Gameplay: on a misty suspension bridge, the pigeon lands his fifth hit in a row, and a big plus 1,500 and times 5 pop up over the people below."></a>
+              <figcaption><strong>Chain the combo</strong> <span>Hit after hit without a miss multiplies your score. Five in a row is worth a lot.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="3 of 10">
+              <a class="pg-zoom" href="img/g03-zoo.jpg" aria-label="Open this picture full size"><img src="img/g03-zoo.jpg" width="1688" height="780" loading="lazy" decoding="async" alt="Gameplay: the pigeon, in a safari hat and vest, flies over the zoo past palm trees, a waterfall, and a zookeeper, with a parrot flying the other way."></a>
+              <figcaption><strong>A whole city to fly</strong> <span>Twenty-four levels: the zoo, the docks, a theme park, a farm, a graveyard, and plenty more.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="4 of 10">
+              <a class="pg-zoom" href="img/g04-ninjas.jpg" aria-label="Open this picture full size"><img src="img/g04-ninjas.jpg" width="1688" height="780" loading="lazy" decoding="async" alt="Gameplay: the pigeon, in a ninja headband and suit, flies over a bright shopping street lined with shop signs while ninjas throw stars at him, one hanging from a rope."></a>
+              <figcaption><strong>Ninjas on Lantern Row</strong> <span>Throwing stars from every direction, and one ninja on a rope. Crouton came dressed for it.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="5 of 10">
+              <a class="pg-zoom" href="img/g05-founder.jpg" aria-label="Open this picture full size"><img src="img/g05-founder.jpg" width="1688" height="780" loading="lazy" decoding="async" alt="Gameplay: a boss fight in the park at night, where a giant stone statue in a top hat points a glowing finger at the pigeon."></a>
+              <figcaption><strong>Boss: the Founder</strong> <span>The park's giant statue comes to life after dark. Find the weak spot, then let fly.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="6 of 10">
+              <a class="pg-zoom" href="img/g06-cat.jpg" aria-label="Open this picture full size"><img src="img/g06-cat.jpg" width="1688" height="780" loading="lazy" decoding="async" alt="Gameplay: a boss fight in a pet clinic, where a large orange cat leaps off a tall cabinet toward the pigeon, with warning arrows showing its path."></a>
+              <figcaption><strong>Boss: the Clinic Cat</strong> <span>Watch the arrows: the cat's about to pounce.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="7 of 10">
+              <a class="pg-zoom" href="img/g07-ferris.jpg" aria-label="Open this picture full size"><img src="img/g07-ferris.jpg" width="1688" height="780" loading="lazy" decoding="async" alt="Gameplay: at a seaside theme park, the pigeon flies between the spokes of a turning Ferris wheel, with a roller coaster in the background."></a>
+              <figcaption><strong>Things that swing and spin</strong> <span>Signs, cranes, and a whole Ferris wheel. Keep clear and keep flying.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="8 of 10">
+              <a class="pg-zoom" href="img/g08-army.jpg" aria-label="Open this picture full size"><img src="img/g08-army.jpg" width="1688" height="780" loading="lazy" decoding="async" alt="Gameplay: at the docks at night, soldiers on the quay take aim at the pigeon while army drones close in, under a harbor crane."></a>
+              <figcaption><strong>Then the army shows up</strong> <span>Soldiers, nets, and drones at the docks after dark.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="9 of 10">
+              <a class="pg-zoom" href="img/g09-claw.jpg" aria-label="Open this picture full size"><img src="img/g09-claw.jpg" width="1688" height="780" loading="lazy" decoding="async" alt="Gameplay: a boss fight at the docks at night, where a giant claw hangs from a container crane, swinging toward the pigeon."></a>
+              <figcaption><strong>Boss: the Claw</strong> <span>A dockside crane rigged into a giant claw machine, and it wants a pigeon.</span></figcaption>
+            </figure>
+            <figure class="pg-slide" role="group" aria-roledescription="slide" aria-label="10 of 10">
+              <a class="pg-zoom" href="img/g10-graveyard.jpg" aria-label="Open this picture full size"><img src="img/g10-graveyard.jpg" width="1688" height="780" loading="lazy" decoding="async" alt="Gameplay: in a graveyard at night, the pigeon flies in a witch hat and a hero cape, past tall cypress trees and headstones, while a groundskeeper below throws things up at him."></a>
+              <figcaption><strong>Dress him up</strong> <span>Win hats and outfits and pick his look in the Wardrobe. Here: the Witch Hat and the Hero Cape.</span></figcaption>
+            </figure>
+          </div>
+          <div class="pg-controls" hidden>
+            <button class="pg-arrow" type="button" data-prev aria-label="Previous picture">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div class="pg-dots" data-dots></div>
+            <p class="pg-count" data-count aria-live="polite"></p>
+            <button class="pg-arrow" type="button" data-next aria-label="Next picture">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <dialog class="pg-lightbox" data-lightbox aria-label="Picture, full size">
+            <img alt="">
+            <button class="pg-arrow pg-close" type="button" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </dialog>
+        </div>
+
+        <ul class="pg-points">
+          <li class="card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
             <h3>Aim along the arc</h3>
-            <p>The arc is always on screen, with a marker where it lands. String hits together for a combo, and the score climbs fast.</p>
+            <p>The arc is always on screen, with a marker where it lands. One thumb flaps, the other aims, and he poops on his own.</p>
           </li>
-          <li class="card feature">
-            <img src="img/shot-army.jpg" width="844" height="390" alt="Gameplay: at the docks at night, soldiers on the quay take aim at the pigeon while army drones close in, under a harbor crane." style="display: block; border-radius: 12px">
+          <li class="card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
             <h3>Everyone throws back</h3>
-            <p>Angry neighbors, park statues that come to life, the police and, before long, the army with nets and drones. Grab food to heal, and keep clear of the power lines.</p>
+            <p>Neighbors, statues, the police, and the army. Grab food to heal, and keep clear of the power lines.</p>
           </li>
-          <li class="card feature">
-            <img src="img/shot-wardrobe.jpg" width="844" height="390" alt="Gameplay: in a graveyard at night, the pigeon flies in a witch hat and a hero cape, past tall cypress trees and headstones, while a groundskeeper below throws things up at him." style="display: block; border-radius: 12px">
-            <h3>Dress him up</h3>
-            <p>Every level hides three of Cora's feathers. Find them all to win that level's hat, three-star its speed run to win an outfit, and pick his look in the Wardrobe. It's all for show: hats and outfits never change how he flies.</p>
+          <li class="card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 18h16l-1.5-9-4.5 4-2-6-2 6-4.5-4z"/></svg></span>
+            <h3>Boss fights</h3>
+            <p>Every act builds to a big one, each with its own weak spot to find and its own way of fighting back.</p>
+          </li>
+          <li class="card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l2.2 5.2L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.8z"/></svg></span>
+            <h3>Hats and outfits</h3>
+            <p>Find all three of Cora's feathers in a level for its hat, and three-star its speed run for its outfit. They're for looks only.</p>
           </li>
         </ul>
       </div>
@@ -166,5 +318,79 @@
       <p class="copyright">&copy; 2026 Phoenix Dawn Studios LLC</p>
     </div>
   </footer>
+  <script>
+    /* Pidgilante's gallery: the arrows, the dots, the counter, and the arrow keys. It's an extra: without it the pictures
+       still swipe and scroll. It loads nothing and sends nothing. */
+    (function () {
+      var g = document.querySelector('[data-gallery]');
+      if (!g) return;
+      var track = g.querySelector('.pg-track');
+      var slides = Array.prototype.slice.call(track.children);
+      var controls = g.querySelector('.pg-controls');
+      var prev = g.querySelector('[data-prev]');
+      var next = g.querySelector('[data-next]');
+      var dotsWrap = g.querySelector('[data-dots]');
+      var count = g.querySelector('[data-count]');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var current = 0;
+      var dots = slides.map(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pg-dot';
+        b.setAttribute('aria-label', 'Show picture ' + (i + 1) + ' of ' + slides.length);
+        b.addEventListener('click', function () { go(i); });
+        dotsWrap.appendChild(b);
+        return b;
+      });
+      function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      function update() {
+        var x = track.scrollLeft, best = 0, bestD = Infinity;
+        slides.forEach(function (s, i) {
+          var d = Math.abs(s.offsetLeft - slides[0].offsetLeft - x);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        if (x + track.clientWidth >= track.scrollWidth - 4) best = slides.length - 1;
+        current = best;
+        dots.forEach(function (d, i) { d.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+        count.textContent = (best + 1) + ' / ' + slides.length;
+        prev.disabled = best === 0;
+        next.disabled = best === slides.length - 1;
+      }
+      var queued = false;
+      track.addEventListener('scroll', function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; update(); });
+      }, { passive: true });
+      prev.addEventListener('click', function () { go(current - 1); });
+      next.addEventListener('click', function () { go(current + 1); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+      });
+      window.addEventListener('resize', update);
+      // Tap a picture: it opens full size over the page (Esc, the X, or a tap closes it). Without the script, the link
+      // simply opens the picture.
+      var box = g.querySelector('[data-lightbox]');
+      if (box && typeof box.showModal === 'function') {
+        var big = box.querySelector('img');
+        g.querySelectorAll('.pg-zoom').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var img = a.querySelector('img');
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            box.showModal();
+          });
+        });
+        box.addEventListener('click', function () { box.close(); });
+      }
+      controls.hidden = false;
+      update();
+    })();
+  </script>
 </body>
 </html>
