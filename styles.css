@@ -1893,22 +1893,40 @@ p {
   color: var(--text-muted);
 }
 
-/* Pinned to the tile's bottom, so the buttons line up when descriptions differ in length */
+/* Pinned to the tile's bottom, so the buttons line up when descriptions differ in length. Kept compact (owner, Dec 13,
+   2026) so the longest button, "Meet Snooze Crush", still has Support / Privacy / Terms beside it on a two-column layout,
+   the way the shorter buttons do; on narrower tiles every tile wraps the links under its button alike. */
 .app-tile-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
+  gap: 12px 14px;
   margin-top: auto;
+}
+
+.app-tile-links .btn {
+  padding-inline: 16px;
 }
 
 .app-tile-legal {
   display: flex;
-  gap: 14px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
+}
+
+/* Every tile decides the same way: when a tile is too narrow for the longest button plus the links (about 340 px),
+   the links go on their own line under the button in ALL tiles, instead of some tiles wrapping and others not. */
+.app-tile-links {
+  container-type: inline-size;
+}
+
+@container (max-width: 343px) {
+  .app-tile-legal {
+    flex-basis: 100%;
+  }
 }
 
 /* An app's own page (/<app-slug>/) opens on its app card, with its name as the page's h1 */
