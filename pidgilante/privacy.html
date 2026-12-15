@@ -56,20 +56,22 @@
      variant 'preview'): section 9. UNVERIFIED (Dec 13, 2026, check before launch): Sentry's DPA offering the EU SCCs, and
      its retention on the studio's plan ("up to 90 days" is the upper bound across Sentry's plans). NOT IN THE BUILD YET, so not described: the Declared Age Range / Play Age Signals check
      (CLAUDE.md "Before Submit" needs it; add a section like Conspiracy Tracker's #age-check when it's built), a "notify
-     me" button, leaderboards. Any of those, or anything else that goes online, changes this page first. The Japanese
+     me" button. Any of those, or anything else that goes online, changes this page first. GAME CENTER (Dec 15, 2026, commit c109105): the
+     iPhone build signs in to Game Center at launch and sends scores and speed-run times to Apple's leaderboards (modules/game-center,
+     src/store/gameCenter.ts): section 4's #game-center, the table, section 10's Apple paragraph, children, and the Japan section. The Japanese
      section needs a native-speaker check, as Conspiracy Tracker's did. Re-read it all against the exact build before
      every submission. Not legal advice: counsel should read it before launch. -->
 <h1>Privacy Policy</h1>
-<p class="policy-meta">Effective date: <time datetime="2026-12-13">December 13, 2026</time></p>
+<p class="policy-meta">Effective date: <time datetime="2026-12-15">December 15, 2026</time></p>
 
-<p class="lede">This policy explains what <strong>Pidgilante</strong>, our pigeon flying game for iPhone and Android, does with information about you. The short answer is: almost nothing. The game keeps your progress on your phone and sends nothing to us. The only time it goes online is to talk to the App Store or Google Play about the acts you can buy. The rest of this page says exactly what that means, in plain English.</p>
+<p class="lede">This policy explains what <strong>Pidgilante</strong>, our pigeon flying game for iPhone and Android, does with information about you. The short answer is: almost nothing. The game keeps your progress on your phone and sends nothing to us. It goes online only to talk to the App Store or Google Play about the acts you can buy and, on iPhone, to Apple's Game Center for the leaderboards if you use it. The rest of this page says exactly what that means, in plain English.</p>
 
 <section class="policy-summary" aria-labelledby="at-a-glance">
   <h2 id="at-a-glance">At a glance</h2>
   <ul>
     <li><strong>No sign-up.</strong> You never create an account with us.</li>
     <li><strong>Your progress stays on your phone.</strong> Your stars, scores, speed-run times, Cora's feathers, the hats and outfits you've won, and your settings are saved on your device. We can't see them, and they're never sent to us.</li>
-    <li><strong>The game sends nothing to us.</strong> It goes online only to ask the App Store or Google Play about the acts you can buy: their price, buying one, and restoring one you've bought.</li>
+    <li><strong>The game sends nothing to us.</strong> It goes online only to ask the App Store or Google Play about the acts you can buy (their price, buying one, and restoring one you've bought) and, on iPhone, to send your best scores to Apple's Game Center leaderboards if you're signed in to Game Center.</li>
     <li><strong>No ads, no analytics, no tracking.</strong> The game has no advertising, analytics, or crash-reporting tools, and we never sell your information.</li>
     <li><strong>No permissions.</strong> The game doesn't ask for your camera, photos, microphone, location, contacts, or anything else.</li>
     <li><strong>For all ages, kids included.</strong> The game collects no personal information from anyone, of any age.</li>
@@ -84,7 +86,7 @@
     <li><a href="#who-we-are">Who we are</a></li>
     <li><a href="#overview">Everything in one table</a></li>
     <li><a href="#on-your-device">What stays on your phone</a></li>
-    <li><a href="#purchases">Purchases</a></li>
+    <li><a href="#purchases">Purchases and leaderboards</a></li>
     <li><a href="#offline">What the game doesn't do</a></li>
     <li><a href="#permissions">Permissions</a></li>
     <li><a href="#emails">Emails you send us</a></li>
@@ -139,6 +141,12 @@
           <td>Under Apple's or Google's policy</td>
         </tr>
         <tr>
+          <th scope="row">Your best scores and speed-run times, if you're signed in to Game Center (iPhone)</th>
+          <td>Straight from your phone to Apple's Game Center, under your Game Center account; nothing comes to us</td>
+          <td>To show the game's leaderboards</td>
+          <td>Under Apple's policy</td>
+        </tr>
+        <tr>
           <th scope="row">Payment card and bank details</th>
           <td>Apple or Google only</td>
           <td>To charge you</td>
@@ -175,18 +183,21 @@
 </section>
 
 <section>
-  <h2 id="purchases">4. Purchases</h2>
+  <h2 id="purchases">4. Purchases and leaderboards</h2>
   <p>Pidgilante is free to download. Acts 1 and 2 (the first 12 levels) are free. <strong>Acts 3 and 4</strong> are each a one-time purchase through the App Store (on iPhone) or Google Play (on Android).</p>
   <p>On iPhone, the game uses Apple's <strong>StoreKit</strong>, on your phone, to get each act's price, to buy it, and to ask the App Store which acts your Apple Account owns (when the game starts, when you come back to it, and when you tap Restore). On Android, it uses <strong>Google Play Billing</strong> the same way, with your Google Account. <strong>The game sends nothing about your purchases to us, or to any company other than Apple or Google</strong>, and it doesn't use any other purchase service. If Apple or Google refunds an act, the game locks that act again; your progress in it stays saved. A purchase on one store doesn't carry over to the other: the App Store and Google Play each keep their own.</p>
   <p>You make the purchase with your Apple Account or Google Account. Apple or Google processes your payment, keeps your purchase history, and handles refunds and a parent's approval (Ask to Buy on iPhone, Family Link on Android), under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> or <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. They send us sales and financial reports, which we use for accounting and taxes. Google's can include an order number and where the sale was made (the country, and sometimes the state or postal code); neither includes your name or contact details. If you write to us about a purchase, we know only what you tell us.</p>
   <p>The screen where you buy an act has two links, to our Terms of Use and to our seller's page for Japan. Tapping one opens it in your phone's web browser, like any other web page; see <a href="../privacy.html#website">This website</a>.</p>
+  <h3 id="game-center">Game Center leaderboards (iPhone)</h3>
+  <p>Each level has two leaderboards in Apple's <strong>Game Center</strong>: best scores and fastest speed runs. If you use Game Center on your iPhone (Settings &rsaquo; Game Center), the game signs in to it when it starts, using Apple's own sign-in. Then, when you finish a level, your score goes to that level's leaderboard, and when you finish a speed run, your time goes to its speed-run leaderboard. The first time you sign in, the best scores and times already saved on your phone are sent too. Apple shows them on its leaderboard screens under your Game Center nickname, where other players can see them, as Game Center does for every game.</p>
+  <p>The game only checks whether you're signed in. It doesn't read your Game Center ID, name, friends, or contacts, and it sends nothing about you or your scores to us. If you'd rather not appear on the leaderboards, don't sign in to Game Center (or sign out in Settings): the game plays exactly the same without it, and its leaderboard buttons simply don't show. Parents can limit Game Center features in Screen Time. Apple runs Game Center under its own <a href="https://www.apple.com/legal/privacy/">privacy policy</a>. The Android version has no leaderboards yet.</p>
 </section>
 
 <section>
   <h2 id="offline">5. What the game doesn't do</h2>
-  <p>Apart from the purchases above, Pidgilante plays entirely on your phone, and you can play it in Airplane Mode. That means the game:</p>
+  <p>Apart from the purchases and the iPhone's Game Center leaderboards above, Pidgilante plays entirely on your phone, and you can play it in Airplane Mode. That means the game:</p>
   <ul>
-    <li>doesn't have accounts, sign-ins, leaderboards, or any way to share or chat with other players;</li>
+    <li>doesn't have accounts of its own, chat, or any way to message other players (the iPhone leaderboards are Apple's Game Center: see <a href="#game-center">Game Center leaderboards</a>);</li>
     <li>doesn't show ads, and contains no advertising software;</li>
     <li>doesn't include analytics or crash-reporting tools, and doesn't send us any information about how you play;</li>
     <li>doesn't track you across other companies' apps or websites, and never asks for permission to;</li>
@@ -259,7 +270,7 @@
       </tbody>
     </table>
   </div>
-  <p><strong>Apple</strong> runs the App Store, processes payments and refunds, and tells the game on your iPhone which acts you own (StoreKit). <strong>Google</strong>, on Android, runs Google Play, processes payments and refunds, and tells the game on your phone which acts you own (Google Play Billing). Each does this as an independent company under its own privacy policy (<a href="https://www.apple.com/legal/privacy/">Apple's</a>, <a href="https://policies.google.com/privacy">Google's</a>), not as our service provider. (Google is also one of our service providers, for Gmail and Google Voice, as listed above; that's separate from Google Play.)</p>
+  <p><strong>Apple</strong> runs the App Store, processes payments and refunds, tells the game on your iPhone which acts you own (StoreKit), and runs Game Center and its leaderboards, if you use them. <strong>Google</strong>, on Android, runs Google Play, processes payments and refunds, and tells the game on your phone which acts you own (Google Play Billing). Each does this as an independent company under its own privacy policy (<a href="https://www.apple.com/legal/privacy/">Apple's</a>, <a href="https://policies.google.com/privacy">Google's</a>), not as our service provider. (Google is also one of our service providers, for Gmail and Google Voice, as listed above; that's separate from Google Play.)</p>
   <p>We may also share information if the law requires it (for example, a valid court order), to protect the rights, safety, and property of our users, the public, or us, including to prevent fraud, or as part of a merger, acquisition, or sale of assets, in which case we'll require the new owner to respect this policy.</p>
 </section>
 
@@ -286,7 +297,7 @@
 <section>
   <h2 id="children">13. Children and teens</h2>
   <p>Pidgilante is a game for players of all ages, kids included. It has <strong>no minimum age</strong>, as our <a href="terms.html">Terms of Use</a> say.</p>
-  <p><strong>The game doesn't collect personal information from anyone, of any age.</strong> There's no account, no ads, no analytics, and no chat, your progress never reaches us, and nothing you do in the game is sent to us. Purchases go through the App Store or Google Play, and where the law calls for it, Apple asks a parent or guardian to approve a minor's purchases (Ask to Buy); on Android, a parent can do the same through Google's Family Link. The store version contains no third-party code that collects information, and on Google Play the game follows Google Play's Families policy.</p>
+  <p><strong>The game doesn't collect personal information from anyone, of any age.</strong> There's no account, no ads, no analytics, and no chat, your progress never reaches us, and nothing you do in the game is sent to us. Purchases go through the App Store or Google Play, and where the law calls for it, Apple asks a parent or guardian to approve a minor's purchases (Ask to Buy); on Android, a parent can do the same through Google's Family Link. The store version contains no third-party code that collects information, and on Google Play the game follows Google Play's Families policy. On iPhone, the leaderboards are Apple's Game Center: Apple applies its own rules for children's accounts, and parents can limit Game Center in Screen Time.</p>
   <p>If you're under 13, please ask a parent or guardian before you email us. If we learn a message came from a child under 13, we'll use it only to answer that one message, we won't share it, and we'll delete it promptly after replying. Parents and guardians can ask us to delete a child's message at any time, and we will.</p>
 </section>
 
@@ -347,7 +358,7 @@
       <dt>事業者</dt>
       <dd>Phoenix Dawn Studios LLC（1354 Combermere Dr, Suite H, Troy, MI 48083-2743, USA）。代表者の氏名は、ご請求があれば遅滞なくお知らせします。</dd>
       <dt>本アプリについて</dt>
-      <dd>本アプリ（Pidgilante）は、お客様の個人情報を収集しません。進行状況（星の数、スコア、スピードランの記録、Cora の羽根、獲得した帽子と衣装）と設定はお客様の端末に保存され、当社に送信されることはありません。端末自体のバックアップ（iPhone では iCloud バックアップやコンピュータへのバックアップ、Android では Google アカウントへの Android のバックアップ）に含まれることがありますが、保存は Apple または Google が行い、当社がその内容を見ることはできません。本アプリに広告、アクセス解析、クラッシュレポートの機能はなく、端末の権限（カメラ、マイク、位置情報など）も求めません。</dd>
+      <dd>本アプリ（Pidgilante）は、お客様の個人情報を収集しません。進行状況（星の数、スコア、スピードランの記録、Cora の羽根、獲得した帽子と衣装）と設定はお客様の端末に保存され、当社に送信されることはありません。端末自体のバックアップ（iPhone では iCloud バックアップやコンピュータへのバックアップ、Android では Google アカウントへの Android のバックアップ）に含まれることがありますが、保存は Apple または Google が行い、当社がその内容を見ることはできません。本アプリに広告、アクセス解析、クラッシュレポートの機能はなく、端末の権限（カメラ、マイク、位置情報など）も求めません。iPhone で Game Center にサインインしている場合に限り、各ステージのベストスコアとスピードランのタイムが Apple の Game Center のリーダーボードに送信され、お客様の Game Center のニックネームで他のプレイヤーに表示されます（当社には送信されません）。</dd>
       <dt>アプリ内課金</dt>
       <dd>第1幕と第2幕は無料で、第3幕と第4幕はそれぞれ1回限りの購入です。お支払いは、iPhone では Apple の App Store、Android では Google Play を通じて行われます。本アプリは、価格の表示、購入、購入済みの幕の確認と復元のために、端末上の Apple の StoreKit または Google Play Billing を通じて App Store または Google Play と通信しますが、購入に関する情報を当社に送信することはありません（Apple や Google から当社に届く売上レポートには、お客様の氏名や連絡先は含まれません）。端末に保存するのは、各幕を購入済みかどうかのみです。</dd>
       <dt>テスト版について</dt>
@@ -411,6 +422,12 @@
             <td>StoreKit を通じて、購入する商品、購入の確認、お客様の Apple Account に関する情報（Apple が定めるもの）</td>
             <td>価格の表示、購入、購入済みの幕の確認と復元</td>
             <td>本アプリの起動時と、前面に戻ったとき、購入画面を開いたとき、「開放」または「購入を復元」をタップしたとき</td>
+          </tr>
+          <tr>
+            <th scope="row">Apple（Game Center、iPhone の場合）</th>
+            <td>Game Center にサインインしている場合、各ステージのベストスコアとスピードランのタイム（Apple がお客様の Game Center アカウントとともに保存します）</td>
+            <td>リーダーボード（ランキング）の表示</td>
+            <td>本アプリの起動時（サインイン）と、ステージやスピードランを終えたとき</td>
           </tr>
           <tr>
             <th scope="row">Google（Google Play、Android の場合）</th>
